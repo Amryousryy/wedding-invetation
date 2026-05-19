@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-gold: #c9a96e;
+  --color-ivory: #fffff0;
+  --color-rose: #f4c2c2;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-arabic: "Noto Naskh Arabic", serif;
+}
+
+:root {
+  --background: #faf9f7;
+  --foreground: #1a1a2e;
+  --primary: #c9a96e;
+  --primary-light: #e8d5a3;
+  --secondary: #8b7355;
+  --accent: #d4a574;
+  --surface: #ffffff;
+  --border: #e5e0d8;
+  --muted: #8a8a8a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 1280px;
+}
+
+/* Invitation theme utilities */
+.invitation-page .ornament {
+  opacity: 0.4;
+}
+
+.invitation-page .bg-primary-inv {
+  background-color: var(--invitation-primary, #c9a96e);
+}
+
+.invitation-page .text-primary-inv {
+  color: var(--invitation-primary, #c9a96e);
+}
+
+/* Prevent dark mode on invitation pages */
+.invitation-page {
+  color-scheme: light;
+}
